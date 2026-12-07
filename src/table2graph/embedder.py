@@ -142,13 +142,6 @@ class Indexer:
 
         logger.info(colored(f'Text property {self.text_node_property} created for nodes {results.summary.counters}', 'green'))
 
-    def index(self):
-        self.create_text_property()
-        #self.drop()
-        self.embed()
-        self.create()
-
-
 if __name__ == '__main__':
 
     load_status = dotenv.load_dotenv(os.path.abspath('.neo4j-env'))
@@ -165,7 +158,9 @@ if __name__ == '__main__':
         #properties_to_embed=PROPERTIES,
         similarity_function = 'cosine'
     )
-    vector_indexer.index()
+    vector_indexer.create_text_property()
+    vector_indexer.embed()
+    vector_indexer.create()
 
     fulltext_indexer = Indexer(driver=driver, 
         index_name='FULLTEXT_INDEX', 
